@@ -13,7 +13,15 @@ router.post("/", async (req, res) => {
     res.status(500).json({ error: error.message });
   }
 });
-
+// Get all sessions
+router.get("/", async (req, res) => {
+  try {
+    const sessions = await Session.find();
+    res.json(sessions);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
 // Get today's sessions
 router.get("/today", async (req, res) => {
   try {
